@@ -1,41 +1,98 @@
-# RentMap
+# RentMap 🏠
 
-A PHP and MySQL room-rental listing application. Users can browse accommodation listings, filter by location/status/type, view details, and submit room information with photos.
+A web-based house and room rental management system built with **PHP, MySQL, HTML, CSS, and JavaScript**. RentMap provides a simple interface for browsing rental listings, filtering available rooms, viewing property details, and submitting room information with photos.
 
-> **Status:** Student project / development prototype. An initial security and reliability cleanup is being applied. It has not yet been runtime-tested on a configured PHP/MySQL server or independently security-reviewed; do not treat it as production-ready until the checklist below is complete.
+> **Project status:** Student project / development prototype. The code has received an initial cleanup, but the application has not yet been fully runtime-tested on a configured PHP/MySQL server or independently security-reviewed. It is **not production-ready** until the deployment and testing checklist is completed.
 
-## Stack
-- PHP 8+
+## ✨ Features
+
+- Browse available room and house rental listings.
+- Filter listings by location, room type, and availability/status.
+- View individual room details.
+- Submit rental listings with up to three photos.
+- Use prepared SQL statements for database writes.
+- Apply HTML output escaping and CSRF tokens in supported forms.
+- Validate uploaded image MIME types and file sizes on the server.
+- Store uploads using randomized filenames.
+- Submit contact messages (requires mail configuration on the hosting server).
+
+## 🧰 Technology stack
+
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8+ |
+| Database | MySQL 5.7+ or MariaDB |
+| Frontend | HTML, CSS, JavaScript |
+| Local development | Apache + PHP + MySQL (for example, XAMPP) |
+
+## 🚀 Getting started
+
+### Requirements
+
+- PHP 8 or later
 - MySQL 5.7+ or MariaDB
-- HTML, CSS and JavaScript
-- XAMPP for local development
+- A web server configured for PHP (Apache is used in the included local-development example)
+- PHP extensions required by your environment, including MySQLi and file upload support
 
-## Features
-- Browse room listings and view details
-- Search by owner/location and filter by room type/availability
-- Submit listing details and three room photos
-- Prepared SQL statements, HTML output escaping and CSRF tokens
-- Server-side image MIME/size validation and randomized filenames
-- Contact form handler (mail delivery requires server configuration)
+### Installation
 
-## Local setup (XAMPP)
-1. Install XAMPP and start Apache and MySQL.
-2. Place the repository in the XAMPP web root, usually `C:/xampp/htdocs/RentMap`.
-3. Import `database/schema.sql` using phpMyAdmin.
-4. Set `DB_HOST`, `DB_USER`, `DB_PASS` and `DB_NAME` environment variables if defaults do not match. Defaults: `127.0.0.1`, `root`, empty password and `room_rent_system`.
-5. Ensure `uploads/` exists and is writable by PHP.
-6. Open `http://localhost/RentMap/`.
+1. Clone or download this repository.
+   ```bash
+   git clone https://github.com/Sushan-susu/RentMap.git
+   ```
+2. Configure a local PHP/MySQL environment. XAMPP is one option; another Apache/Nginx + PHP + MySQL setup can also be used.
+3. Place the project in your web server's document root. For a typical XAMPP installation, use `C:/xampp/htdocs/RentMap`.
+4. Start the web server and database service.
+5. Create the database and import the schema from `database/schema.sql` using phpMyAdmin or the MySQL command line.
+6. Configure the database connection using environment variables:
+   - `DB_HOST` — defaults to `127.0.0.1`
+   - `DB_USER` — defaults to `root`
+   - `DB_PASS` — defaults to an empty password
+   - `DB_NAME` — defaults to `room_rent_system`
+7. Make sure the `uploads/` directory exists and is writable by the PHP process.
+8. Open the project in your browser. With the default XAMPP folder, visit:
+   ```
+   http://localhost/RentMap/
+   ```
 
-The app expects the database to exist; it does not create databases on every page request.
+The database must be created before using the application. The application does not create the database automatically on each page request.
 
-## Contact form
-Set `CONTACT_EMAIL` on the server and configure PHP mail transport. Many shared hosts require SMTP; configure SMTP credentials outside source control. Until configured, the form displays a setup message.
+## ✉️ Contact form configuration
 
-## Before public hosting
-- Configure secrets through environment variables; never commit credentials.
-- Use HTTPS and a least-privilege database user.
-- Verify upload restrictions on the actual web server. The included `.htaccess` is for Apache; Nginx needs equivalent server rules.
-- Review/remove personal information in sample photos and old Git history.
-- Configure SMTP, backups, monitoring, and abuse/rate limiting.
-- Test the full workflow on the target host and review server logs.
-- Add a suitable license before allowing reuse.
+The contact form requires a server-side `CONTACT_EMAIL` environment variable and a working PHP mail transport. Some hosting providers require SMTP configuration. Keep SMTP credentials outside the repository and configure them securely on the server. Without mail configuration, the form may display a setup message rather than deliver email.
+
+## 🔐 Deployment and security checklist
+
+Before hosting RentMap for real users:
+
+- [ ] Configure database credentials and other secrets through environment variables; never commit real credentials.
+- [ ] Use HTTPS.
+- [ ] Use a dedicated database account with only the permissions the application needs.
+- [ ] Confirm that uploaded files cannot execute as scripts. The included `.htaccess` applies to Apache; configure equivalent restrictions separately for Nginx or other servers.
+- [ ] Review uploaded/sample images and repository history for personal information or accidentally committed secrets.
+- [ ] Configure and test contact-form email delivery.
+- [ ] Add appropriate upload limits, abuse protection, and rate limiting.
+- [ ] Test listing creation, filtering, details pages, uploads, and contact flows on the actual hosting environment.
+- [ ] Review server logs and arrange regular database backups.
+- [ ] Complete a security review and add a license before permitting reuse.
+
+## 📁 Project structure
+
+```
+RentMap/
+├── database/
+│   └── schema.sql
+├── uploads/
+├── README.md
+└── PHP application files
+```
+
+The structure above highlights the main database and upload directories; see the repository for the complete set of application files.
+
+## 🤝 Contributing
+
+Suggestions and bug reports are welcome. For substantial changes, consider opening an issue first to discuss the proposed improvement.
+
+## 📄 License
+
+No license has been added yet. Until a license is provided, the repository's source code is publicly viewable (if the repository is public), but reuse and redistribution are not automatically granted.
