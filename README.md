@@ -23,7 +23,7 @@ A web-based house and room rental management system built with **PHP, MySQL, HTM
 | Backend | PHP 8+ |
 | Database | MySQL 5.7+ or MariaDB |
 | Frontend | HTML, CSS, JavaScript |
-| Local development | Apache + PHP + MySQL (for example, XAMPP) |
+| Local development | Apache + PHP + MySQL |
 
 ## 🚀 Getting started
 
@@ -31,7 +31,7 @@ A web-based house and room rental management system built with **PHP, MySQL, HTM
 
 - PHP 8 or later
 - MySQL 5.7+ or MariaDB
-- A web server configured for PHP (Apache is used in the included local-development example)
+- A web server configured for PHP
 - PHP extensions required by your environment, including MySQLi and file upload support
 
 ### Installation
@@ -40,20 +40,17 @@ A web-based house and room rental management system built with **PHP, MySQL, HTM
    ```bash
    git clone https://github.com/Sushan-susu/RentMap.git
    ```
-2. Configure a local PHP/MySQL environment. XAMPP is one option; another Apache/Nginx + PHP + MySQL setup can also be used.
-3. Place the project in your web server's document root. For a typical XAMPP installation, use `C:/xampp/htdocs/RentMap`.
+2. Configure a local PHP/MySQL environment.
+3. Place the project in your web server's document root.
 4. Start the web server and database service.
-5. Create the database and import the schema from `database/schema.sql` using phpMyAdmin or the MySQL command line.
+5. Create the database and import the schema from `database/schema.sql`.
 6. Configure the database connection using environment variables:
    - `DB_HOST` — defaults to `127.0.0.1`
    - `DB_USER` — defaults to `root`
    - `DB_PASS` — defaults to an empty password
    - `DB_NAME` — defaults to `room_rent_system`
 7. Make sure the `uploads/` directory exists and is writable by the PHP process.
-8. Open the project in your browser. With the default XAMPP folder, visit:
-   ```
-   http://localhost/RentMap/
-   ```
+8. Open the project through your local web server.
 
 The database must be created before using the application. The application does not create the database automatically on each page request.
 
@@ -89,14 +86,14 @@ RentMap/
 
 The structure above highlights the main database and upload directories; see the repository for the complete set of application files.
 
-## 🤝 Contributing
+## 💬 Feedback
 
-Suggestions and bug reports are welcome. For substantial changes, consider opening an issue first to discuss the proposed improvement.
+If you find an issue or have a suggestion, you may contact the repository owner. Please do not submit copies, modifications, or redistributed versions of this project without prior written permission.
 
-## 📄 License
+## © Copyright and usage
 
-RentMap is licensed under the [MIT License](LICENSE).
+Copyright © 2026 Sushan Pokhrel. All rights reserved.
 
-Copyright (c) 2026 Sushan Pokhrel.
+This repository is publicly available for viewing. No license or other permission is granted to copy, modify, distribute, sublicense, publish, or use this source code, in whole or in part, without prior written permission from the copyright holder, except where applicable law provides otherwise.
 
-You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in the MIT License.
+The absence of a license does not place this project in the public domain. Third-party components remain subject to their respective licenses and terms.
