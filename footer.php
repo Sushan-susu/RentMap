@@ -1,49 +1,8 @@
-<!-- Footer Section -->
-<footer style="background-color: #222; color: #fff; padding: 40px 0; font-family: Arial, sans-serif;">
-  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 20px;">
-
-    <!-- About RentMap -->
-    <div style="flex: 1; min-width: 220px; margin-bottom: 20px;">
-      <h3 style="color: #00bcd4;">RentMap</h3>
-      <ul style="list-style-type: disc; padding-left: 20px;">
-        <li>Easy room searching</li>
-        <li>Verified listings</li>
-        <li>Location-based filtering</li>
-        <li>Direct contact with owners</li>
-        <li>Student-friendly platform</li>
-      </ul>
-    </div>
-
-    <!-- Quick Links -->
-    <div style="flex: 1; min-width: 200px; margin-bottom: 20px;">
-      <h4 style="color: #00bcd4;">Quick Links</h4>
-      <ul style="list-style: none; padding: 0;">
-        <li><a href="index.php" style="color: #ccc; text-decoration: none;">Home</a></li>
-        <li><a href="about.php" style="color: #ccc; text-decoration: none;">About</a></li>
-        <li><a href="contact.php" style="color: #ccc; text-decoration: none;">Contact</a></li>
-        <li><a href="#rooms" style="color: #ccc; text-decoration: none;">Rooms</a></li>
-      </ul>
-    </div>
-
-    <!-- Contact Info -->
-    <div style="flex: 1; min-width: 220px; margin-bottom: 20px;">
-      <h4 style="color: #00bcd4;">Contact</h4>
-      <p>Email: <a href="mailto:support@rentmap.com" style="color: #ccc; text-decoration:none;">support@rentmap.com</a></p>
-      <p>Phone: +977-9876543210</p>
-      <p>Location: Nepalgunj Banke, Nepal</p>
-    </div>
-
-    <!-- Social Media -->
-    <div style="flex: 1; min-width: 200px; margin-bottom: 20px;">
-      <h4 style="color: #00bcd4;">Follow Us</h4>
-      <a href="#" style="color: #ccc; text-decoration:none; margin-right: 10px;">Facebook</a>
-      <a href="#" style="color: #ccc;text-decoration:none; margin-right: 10px;">Instagram</a>
-      <a href="#" style="color: #ccc; text-decoration:none;">Twitter</a>
-    </div>
-
+<footer style="background:#173f5f;color:#dbeafe;padding:32px 20px;font-family:Arial,sans-serif">
+  <div style="max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between">
+    <section style="min-width:220px"><h3 style="color:#67e8f9">RentMap</h3><p>Explore room listings and connect with property owners.</p></section>
+    <section style="min-width:180px"><h4>Quick links</h4><p><a href="index.php" style="color:#dbeafe">Home</a></p><p><a href="about.php" style="color:#dbeafe">About</a></p><p><a href="contact.php" style="color:#dbeafe">Contact</a></p><p><a href="form.php" style="color:#dbeafe">List a room</a></p></section>
+    <section style="min-width:220px"><h4>Important</h4><p>Listing details are supplied by users. Verify information and inspect a property before making payments or agreements.</p></section>
   </div>
-
-  <div style="text-align: center; padding-top: 20px; border-top: 1px solid #444; color: #aaa;">
-    &copy; <?php echo date("Y"); ?> RentMap. All rights reserved.
-  </div>
+  <p style="text-align:center;border-top:1px solid #49647b;padding-top:18px;margin:24px auto 0;max-width:1180px">© <?= date('Y') ?> RentMap. All rights reserved.</p>
 </footer>
