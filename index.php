@@ -5,7 +5,7 @@ if(isset($_GET['status'])&&in_array($_GET['status'],['Available','Unavailable'],
 if(!empty($_GET['room_type'])&&is_string($_GET['room_type'])){$where[]='room_type=?';$types.='s';$params[]=$_GET['room_type'];}
 if(!empty($_GET['q'])&&is_string($_GET['q'])){$where[]='(address LIKE ? OR owner_name LIKE ?)';$types.='ss';$q='%'.$_GET['q'].'%';$params[]=$q;$params[]=$q;}
 $sql='SELECT id,owner_name,address,contact_numbers,rent,room_type,status,image1 FROM room_detail'.($where?' WHERE '.implode(' AND ',$where):'').' ORDER BY created_at DESC';
-$stmt=$conn->prepare($sql);if($types!=='')$stmt->bind_param($types,...$params);$stmt->execute();$result=$stmt->get_result();
+$stmt=$conn->prepare($sql);if($types!==''){$bindArgs=[$types];foreach($params as $key=>&$value){$bindArgs[]=&$value;}unset($value);call_user_func_array([$stmt,'bind_param'],$bindArgs);}$stmt->execute();$result=$stmt->get_result();
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RentMap | Find a room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#26364a;font:16px Arial}
