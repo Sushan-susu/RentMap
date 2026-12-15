@@ -74,7 +74,7 @@ Before hosting RentMap for real users:
 - [ ] Add appropriate upload limits, abuse protection, and rate limiting.
 - [ ] Test listing creation, filtering, details pages, uploads, and contact flows on the actual hosting environment.
 - [ ] Review server logs and arrange regular database backups.
-- [ ] Complete a security review and add a license before permitting reuse.
+- [ ] Complete a security review before using the application with real users.
 
 ## 📁 Project structure
 
@@ -95,4 +95,8 @@ Suggestions and bug reports are welcome. For substantial changes, consider openi
 
 ## 📄 License
 
-No license has been added yet. Until a license is provided, the repository's source code is publicly viewable (if the repository is public), but reuse and redistribution are not automatically granted.
+RentMap is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Sushan Pokhrel.
+
+You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in the MIT License.
